@@ -263,6 +263,7 @@ export function ChatKitPanel({
 
   const chatkit = useChatKit({
     api: { getClientSecret },
+    locale: 'es', // Configuración para español (Chat history -> Historial de chat)
     theme: {
       colorScheme: theme,
       ...getThemeConfig(theme),

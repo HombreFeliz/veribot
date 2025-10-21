@@ -5,17 +5,32 @@ export const WORKFLOW_ID =
 
 export const CREATE_SESSION_ENDPOINT = "/api/create-session";
 
+// Array de frases para mostrar aleatoriamente en el label del prompt
+const LABEL_MESSAGES = [
+  "Pedro Sánchez anuncia que el govern eliminarà tots els impostos durant 2025 per compensar la inflació",
+  "https://www.eldiario.es/sociedad/gobierno-financiara-atencion-24-horas-personas-ela-500-millones-euros_1_12700428.html",
+  "Estudi científic confirma que beure 3 litres de cafè al dia elimina el risc de malalties cardíaques"
+];
+
+// Función para obtener un label aleatorio
+const getRandomLabel = (): string => {
+  return LABEL_MESSAGES[Math.floor(Math.random() * LABEL_MESSAGES.length)];
+};
+
+// Seleccionar una frase aleatoria que se usará tanto para label como para prompt
+const selectedMessage = getRandomLabel();
+
 export const STARTER_PROMPTS: StartScreenPrompt[] = [
   {
-    label: "What can you do?",
-    prompt: "What can you do?",
+    label: selectedMessage,
+    prompt: selectedMessage,
     icon: "circle-question",
   },
 ];
 
-export const PLACEHOLDER_INPUT = "Ask anything...";
+export const PLACEHOLDER_INPUT = "Què vols verificar?";
 
-export const GREETING = "How can I help you today?";
+export const GREETING = "Com puc ajudar-te avui?";
 
 export const getThemeConfig = (theme: ColorScheme): ThemeOption => ({
   color: {
